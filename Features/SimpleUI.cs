@@ -766,7 +766,8 @@ namespace Symphony.Features {
 		}
 
 		private static void GameModeMenu_GoToMap(Table_MapStage map, Table_MapChapter chapter) {
-			SimpleUI.LastBattleMap_Target = map;
+			SimpleUI.LastBattleMap_Target = SingleTon<GameManager>.Instance.IsPlayingOfflineBattle ? null : map;
+
 			SingleTon<GameManager>.Instance.MapInit();
 			SingleTon<GameManager>.Instance.MapChapter = chapter;
 			SingleTon<GameManager>.Instance.MapStage = map;
