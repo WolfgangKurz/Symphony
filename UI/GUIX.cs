@@ -317,10 +317,11 @@ namespace Symphony.UI {
 			var e = Event.current;
 			if (e.type == EventType.ScrollWheel) {
 				var ret = new Vector2(
-					Mathf.Clamp(scrollPosition.x + e.delta.x * 3f, 0f, viewRect.width - position.width),
-					Mathf.Clamp(scrollPosition.y + e.delta.y * 3f, 0f, viewRect.height - position.height)
+					Mathf.Clamp(scrollPosition.x + e.delta.x * 3f, 0f, Mathf.Max(0f, viewRect.width - position.width)),
+					Mathf.Clamp(scrollPosition.y + e.delta.y * 3f, 0f, Mathf.Max(0f, viewRect.height - position.height))
 				);
 				e.Use();
+				GUI.EndScrollView();
 				return ret;
 			}
 

@@ -1885,6 +1885,7 @@ namespace Symphony.Features {
 			}
 
 			var lst = _reUseGrid.GetCellData();
+			if (lst == null) return;
 			lst.RemoveAll(x => !Conf.SimpleUI.ChracterFavorites.Contains(x.GetPCID()));
 
 			_listCurFilter.Clear();
