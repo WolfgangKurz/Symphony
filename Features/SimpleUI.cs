@@ -410,12 +410,12 @@ namespace Symphony.Features {
 
 			#region Benefit
 			harmony.Patch(
-				AccessTools.PropertyGetter(typeof(DataManager), nameof(DataManager.NormalVoteBenefitList)),
-				postfix: new HarmonyMethod(typeof(SimpleUI), nameof(SimpleUI.BenefitDisplay_Normal))
+				AccessTools.Method(typeof(UIPcWarehouse), nameof(UIPcWarehouse.UpdateData)),
+				postfix: new HarmonyMethod(typeof(CharacterBenefit), nameof(CharacterBenefit.Patch_Cell_UpdateData))
 			);
 			harmony.Patch(
-				AccessTools.PropertyGetter(typeof(DataManager), nameof(DataManager.FinalVoteBenefitList)),
-				postfix: new HarmonyMethod(typeof(SimpleUI), nameof(SimpleUI.BenefitDisplay_Final))
+				AccessTools.Method(typeof(UIInvenSquad), nameof(UIInvenSquad.UpdateData)),
+				postfix: new HarmonyMethod(typeof(CharacterBenefit), nameof(CharacterBenefit.Patch_Cell_UpdateData))
 			);
 			#endregion
 
@@ -2960,27 +2960,6 @@ namespace Symphony.Features {
 			__instance.XGetFieldValue<GameObject>("_goNaviMenuParent")?.SetActive(true);
 		}
 		#endregion
-		#endregion
-
-		#region Benefit
-		private static void BenefitDisplay_Normal(DataManager __instance, ref List<string> __result) {
-			var set = new HashSet<string>(__result ?? []);
-
-			var appends = Conf.SimpleUI.List_BenefitUnits_Normal.Value.Split(",", StringSplitOptions.RemoveEmptyEntries);
-			foreach (var key in appends)
-				set.Add(key);
-
-			__result = set.ToList();
-		}
-		private static void BenefitDisplay_Final(DataManager __instance, ref List<string> __result) {
-			var set = new HashSet<string>(__result ?? []);
-
-			var appends = Conf.SimpleUI.List_BenefitUnits_Final.Value.Split(",", StringSplitOptions.RemoveEmptyEntries);
-			foreach (var key in appends)
-				set.Add(key);
-
-			__result = set.ToList();
-		}
 		#endregion
 
 		////////////////////////////////////////////////

@@ -148,8 +148,7 @@ namespace Symphony {
 
 			public static readonly ConfigEntry<bool> Use_ScrollableConsumableDescription= config.Bind("SimpleUI", "Use_ConsumableDescriptionScrollable", false, "Wrap consumable description with ScrollView");
 
-			public static readonly ConfigEntry<string> List_BenefitUnits_Normal = config.Bind("SimpleUI", "List_BenefitUnits_Normal", "", "Unit key list to display normal benefit effect");
-			public static readonly ConfigEntry<string> List_BenefitUnits_Final= config.Bind("SimpleUI", "List_BenefitUnits_Final", "", "Unit key list to display final benefit effect");
+			public static readonly ConfigEntry<bool> Display_Benefit_CharList = config.Bind("SimpleUI", "Display_Benefit_CharList", false, "Display vote benefit effect of Scrapbook on Character list too");
 		}
 		internal class Notification {
 			public static readonly ConfigEntry<bool> Handle_Notification = config.Bind("Notification", "Handle_Notification", true, "Handle in-game push notification as windows notification.");

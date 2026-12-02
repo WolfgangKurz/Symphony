@@ -282,6 +282,15 @@ namespace Symphony {
 					foreach (var e in entries) config.RemoveAll(e);
 				}
 			}
+			{ // SimpleUI.List_BenefitUnits_*
+				var entries = config.GetAllOrphanedEntries("SimpleUI")
+					.Where(x => x.Key is "List_BenefitUnits_Normal" or "List_BenefitUnits_Final")
+					.ToArray();
+				if (entries.Length > 0) {
+					Plugin.Logger.LogMessage("[Symphony] SimpleUI.List_BenefitUnits configuration detected, remove it.");
+					foreach (var e in entries) config.RemoveAll(e);
+				}
+			}
 			#endregion
 
 			config.Save();

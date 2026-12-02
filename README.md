@@ -58,7 +58,7 @@ Modifies parts of the UI to make them easier to use.
 - `Exchange: No Messy Hand` hides sold-out products, shows relevant consumables, and supports repeat purchases.
 - `Better Facility List` sorts facilities by name and level and displays the level of owned facilities.
 - `Give Me Back LivingStation Navigation` restores navigation buttons at the top of the Base screen.
-- Can display normal or final vote-benefit effects for selected characters in the Scrapbook.
+- Can display the vote-benefit effects of the Scrapbook on character lists too. They appear after the Scrapbook has been opened once.
 - Adds a control for clearing squad members in one action. The leader of the normal master squad is retained.
 - Accelerates scrolling and panning and can invert zoom direction.
 - Fixes Story Viewer text display issues and makes long consumable descriptions scrollable.
