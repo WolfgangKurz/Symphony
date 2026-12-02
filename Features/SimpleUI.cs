@@ -228,10 +228,6 @@ namespace Symphony.Features {
 				postfix: new HarmonyMethod(typeof(SimpleUI), nameof(SimpleUI.Patch_BasePc_ToggleChange))
 			);
 			harmony.Patch(
-				AccessTools.Method(typeof(Panel_PcWarehouse), nameof(Panel_AndroidInventory.ToogleChange)),
-				postfix: new HarmonyMethod(typeof(SimpleUI), nameof(SimpleUI.Patch_BasePc_ToggleChange))
-			);
-			harmony.Patch(
 				AccessTools.Method(typeof(Panel_PcWarehouse), "SetDisassemble"),
 				postfix: new HarmonyMethod(typeof(SimpleUI), nameof(SimpleUI.Patch_PcWarehouse_SetDisassemble_Favorite))
 			);
@@ -1659,7 +1655,7 @@ namespace Symphony.Features {
 
 			bool IsFilterGrade(ClientPcInfo pc) => toggles.Grade[pc.Grade - 2];
 			bool IsFilterActorClass(ClientPcInfo pc) => toggles.Type[pc.PCTable.ActorClassType];
-			bool IsFilterRoleType(ClientPcInfo pc) => toggles.Type[pc.PCTable.RoleType];
+			bool IsFilterRoleType(ClientPcInfo pc) => toggles.Role[pc.PCTable.RoleType];
 			bool IsFilterBodyType(ClientPcInfo pc) => toggles.Body[pc.PCTable.ActorBodyType];
 
 			Comparison<IReuseCellData> sortFunc = toggles.Sort switch {
