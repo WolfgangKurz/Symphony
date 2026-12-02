@@ -79,6 +79,9 @@ namespace Symphony {
 			public static readonly ConfigEntry<bool> Small_ItemSelection = config.Bind("SimpleUI", "Small_ItemSelection", false, "Display more items for Item Selection");
 			public static readonly ConfigEntry<bool> Small_TempInventory = config.Bind("SimpleUI", "Small_TempInventory", false, "Display more items for Temporary Inventory");
 			public static readonly ConfigEntry<bool> Small_Consumables = config.Bind("SimpleUI", "Small_Consumables", false, "Display more items for Consumables");
+
+			public static readonly ConfigEntry<bool> Use_CharacterFilter_Group = config.Bind("SimpleUI", "Use_CharacterFilter_Group", false, "Add troop group filter to Character list");
+			public static readonly ConfigEntry<bool> Use_CharacterFilter_SkillAttr = config.Bind("SimpleUI", "Use_CharacterFilter_SkillAttr", false, "Add active skill element filter to Character list");
 			#endregion
 
 			#region ListSearch

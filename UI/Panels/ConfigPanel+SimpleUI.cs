@@ -76,6 +76,9 @@ namespace Symphony.UI.Panels {
 				DrawToggle(ref offset, "더 작은 장비 선택 항목", Conf.SimpleUI.Small_ItemSelection);
 				DrawToggle(ref offset, "더 작은 임시 창고 항목", Conf.SimpleUI.Small_TempInventory);
 				DrawToggle(ref offset, "더 작은 소모품 목록 항목", Conf.SimpleUI.Small_Consumables);
+				offset += 10f;
+				DrawToggle(ref offset, "전투원 소속 그룹 필터 추가", Conf.SimpleUI.Use_CharacterFilter_Group);
+				DrawToggle(ref offset, "전투원 스킬 속성 필터 추가", Conf.SimpleUI.Use_CharacterFilter_SkillAttr);
 			}
 			void Subpage_ListSearch(ref float offset) {
 				DrawToggle(ref offset, "전투원 목록에서 Enter로 검색", Conf.SimpleUI.EnterToSearch_CharWarehouse);

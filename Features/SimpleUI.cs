@@ -139,6 +139,21 @@ namespace Symphony.Features {
 				postfix: new HarmonyMethod(typeof(SimpleUI), nameof(SimpleUI.GridItemsPatch_Consumable_Start_post))
 			);
 			#endregion
+
+			#region Extra Character Filter
+			harmony.Patch(
+				AccessTools.Method(typeof(Panel_BasePc), "Start"),
+				postfix: new HarmonyMethod(typeof(CharacterFilter), nameof(CharacterFilter.Patch_BasePc_Start))
+			);
+			harmony.Patch(
+				AccessTools.Method(typeof(Panel_BasePc), "IsFilterBodyType"),
+				postfix: new HarmonyMethod(typeof(CharacterFilter), nameof(CharacterFilter.Patch_BasePc_IsFilterBodyType))
+			);
+			harmony.Patch(
+				AccessTools.Method(typeof(Panel_BasePc), "InitPCFilter"),
+				postfix: new HarmonyMethod(typeof(CharacterFilter), nameof(CharacterFilter.Patch_BasePc_InitPCFilter))
+			);
+			#endregion
 			#endregion
 
 			#region ListSorting
@@ -1657,6 +1672,7 @@ namespace Symphony.Features {
 			bool IsFilterActorClass(ClientPcInfo pc) => toggles.Type[pc.PCTable.ActorClassType];
 			bool IsFilterRoleType(ClientPcInfo pc) => toggles.Role[pc.PCTable.RoleType];
 			bool IsFilterBodyType(ClientPcInfo pc) => toggles.Body[pc.PCTable.ActorBodyType];
+			bool IsFilterExtra(ClientPcInfo pc) => CharacterFilter.IsMatch(CharacterFilter.WarehouseState, pc);
 
 			Comparison<IReuseCellData> sortFunc = toggles.Sort switch {
 				0 => Common.SortGrade,
@@ -1688,7 +1704,7 @@ namespace Symphony.Features {
 
 			// Name search unavailable
 			var _filtered = _list
-				.Where(pc => !pc.IsModulePc() && IsFilterGrade(pc) && IsFilterActorClass(pc) && IsFilterRoleType(pc) && IsFilterBodyType(pc))
+				.Where(pc => !pc.IsModulePc() && IsFilterGrade(pc) && IsFilterActorClass(pc) && IsFilterRoleType(pc) && IsFilterBodyType(pc) && IsFilterExtra(pc))
 				.Select(x => new ItemCellInvenCharacter {
 					pcInfo = x,
 					coreTargetPcInfo = x,

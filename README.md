@@ -49,6 +49,7 @@ Modifies parts of the UI to make them easier to use.
 - Adds enemy previews to battle information.
 - Can hide character resource costs by default and open character details by double-clicking a list entry.
 - Can shrink entries in character, equipment, temporary inventory, and consumable lists to show more items at once.
+- Adds separate troop group and active skill element filters for character lists.
 - Supports instant search with `Enter` in selected character and equipment search fields.
 - Adds consumable sorting, exclusive-equipment-first display, and additional character sorting options.
 - Adds Previous/Next and Favorite controls to character details, and allows stat points to be removed without a full reset.
