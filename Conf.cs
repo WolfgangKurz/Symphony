@@ -175,6 +175,8 @@ namespace Symphony {
 			public static readonly ConfigEntry<bool> Fix_BattleFreezing = config.Bind("Experimental", "Fix_BattleFreezing", true, "Fix a Freezing issue in certain situations during Battle");
 
 			public static readonly ConfigEntry<bool> Use_FastLoading = config.Bind("Experimental", "Use_FastLoading", false, "Skips loading unnecessary files on startup");
+
+			public static readonly ConfigEntry<bool> Use_AdvSearch = config.Bind("Experimental", "Use_AdvSearch", false, "Add 'Advanced Search' button to Character list, filters by combined conditions (rarity, stat, skill, buff, ...)");
 		}
 		internal class KeyMapping {
 			public static readonly ConfigEntry<bool> Use_KeyMapping = config.Bind("KeyMapping", "Use_KeyMapping", false, "Use KeyMapping feature");

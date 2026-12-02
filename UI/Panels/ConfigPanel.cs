@@ -622,6 +622,11 @@ namespace Symphony.UI.Panels {
 
 							DrawToggle(ref offset, "빠른 로딩 사용하기", Conf.Experimental.Use_FastLoading);
 							DrawLabel(ref offset, "로딩 시, 구동에 불필요한 에셋을 건너뛰어 시작을 빠르게 합니다.\n사용 시, 게임 플레이에 문제가 생길 수 있습니다.", Color_description, 12);
+
+							DrawSeparator(ref offset);
+
+							DrawToggle(ref offset, "전투원 상세 검색 사용하기", Conf.Experimental.Use_AdvSearch);
+							DrawLabel(ref offset, "전투원 목록/선택 화면의 검색 입력창 왼쪽에 상세 검색 버튼을 추가합니다.\n상세 조건이 적용된 동안에는 등급, 유형 등 기본 필터를 무시합니다.\n버튼은 화면을 다시 열면 나타납니다.", Color_description, 12);
 							#endregion
 							break;
 

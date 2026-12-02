@@ -92,6 +92,9 @@ These features are not fully validated. Disable the affected option if you encou
 - Provides Fast Loading by skipping unnecessary assets during startup.
   - Assets required for the game to run are still loaded at startup.
   - Other assets skipped during startup are loaded when the game first references them, which may briefly cause the game to stutter.
+- Adds Advanced Search to character list and selection screens. Conditions such as rarity, stats, skill target, element and buffs can be combined with AND/OR.
+  - Built-in filters such as rarity, type and role are ignored while any advanced condition is applied.
+  - Stats are compared without equipment, enhancements and links.
 
 ### KeyMapping
 Simulates touches or clicks with keyboard input.

@@ -77,6 +77,8 @@ namespace Symphony.Features {
 				prefix: new HarmonyMethod(typeof(Experimental), nameof(Experimental.Patch_AssetBundleManager_DictContainsKey))
 			);
 			#endregion
+
+			AdvSearch.Patch(harmony, this);
 		}
 
 		#region Freezing fixers

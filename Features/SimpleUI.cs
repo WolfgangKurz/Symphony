@@ -1704,7 +1704,11 @@ namespace Symphony.Features {
 
 			// Name search unavailable
 			var _filtered = _list
-				.Where(pc => !pc.IsModulePc() && IsFilterGrade(pc) && IsFilterActorClass(pc) && IsFilterRoleType(pc) && IsFilterBodyType(pc) && IsFilterExtra(pc))
+				.Where(pc => !pc.IsModulePc() && (
+					Experimental.AdvSearch.Active
+						? Experimental.AdvSearch.Match(pc)
+						: IsFilterGrade(pc) && IsFilterActorClass(pc) && IsFilterRoleType(pc) && IsFilterBodyType(pc) && IsFilterExtra(pc)
+				))
 				.Select(x => new ItemCellInvenCharacter {
 					pcInfo = x,
 					coreTargetPcInfo = x,
