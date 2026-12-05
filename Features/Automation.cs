@@ -38,6 +38,52 @@ namespace Symphony.Features {
 
 		#region Character Share
 		private const int CharShareCodeVersion = 1;
+
+		private static bool IsValidSkillKey(string key) => !string.IsNullOrEmpty(key) && key != "0";
+
+		private static HashSet<string> GetHiddenSkillKeys(string groupKey) {
+			var ret = new HashSet<string>();
+			if (!IsValidSkillKey(groupKey)) return ret;
+
+			var group = SingleTon<DataManager>.Instance.GetTableSkillGroup(groupKey);
+			if (group == null) return ret;
+
+			foreach (var key in new[] { group.SkillIndex6, group.SkillIndex7, group.SkillIndex8, group.SkillIndex9, group.SkillIndex10 }) {
+				if (IsValidSkillKey(key)) ret.Add(key);
+			}
+			return ret;
+		}
+		private static HashSet<string> GetHiddenSkillKeys(Table_PC tpc) {
+			var ret = GetHiddenSkillKeys(tpc?.SkillGroupIndex);
+			ret.UnionWith(GetHiddenSkillKeys(tpc?.SkillGroupIndex_CH));
+			return ret;
+		}
+		private static SkillInfo[] GetShareSkills(ClientPcInfo pc) {
+			var hidden = GetHiddenSkillKeys(pc.PCTable);
+			return pc.HaveSkillList
+				.Where(x => x?.SkillKeyString != null && !hidden.Contains(x.SkillKeyString))
+				.OrderBy(x => x.SkillKeyString)
+				.ToArray();
+		}
+		private static int[] GetVisibleSkillLevels(Table_PC tpc, int rarity, int[] levels) {
+			if (levels.Length == rarity) return levels;
+
+			var hidden = GetHiddenSkillKeys(tpc.SkillGroupIndex);
+			if (hidden.Count == 0 || levels.Length != rarity + hidden.Count) return null;
+
+			// Rebuild key order used on export: visible skills of rarity + hidden skills, ordered by key
+			var keys = SingleTon<DataManager>.Instance.GetTableSkill(tpc.SkillGroupIndex, (byte)rarity)
+				.Where(x => x != null && !hidden.Contains(x.Key))
+				.Select(x => x.Key)
+				.Concat(hidden)
+				.Distinct()
+				.OrderBy(x => x)
+				.ToArray();
+			if (keys.Length != levels.Length) return null;
+
+			var ret = levels.Where((_, i) => !hidden.Contains(keys[i])).ToArray();
+			return ret.Length == rarity ? ret : null;
+		}
 		private static void Patch_CharacterShare(Panel_CharacterDetails __instance) {
 			if (!Conf.Automation.Use_CharacterShare.Value) return;
 
@@ -131,7 +177,7 @@ namespace Symphony.Features {
 						sb.AppendFormat("{0}:", pc.AIInfo.FirstSkillSlotType);
 
 						// Skill levels
-						sb.AppendFormat("{0}:", string.Join(",", pc.HaveSkillList.OrderBy(x => x.SkillKeyString).Select(x => $"{x.SkillLevel}")));
+						sb.AppendFormat("{0}:", string.Join(",", GetShareSkills(pc).Select(x => $"{x.SkillLevel}")));
 
 						sb.Append("END");
 
@@ -276,7 +322,7 @@ namespace Symphony.Features {
 								return sb.ToString();
 							}
 
-							var SKILLS = pc.HaveSkillList.OrderBy(x => x.SkillKeyString).ToArray();
+							var SKILLS = GetShareSkills(pc);
 							SkillInfo getSkill(int i) => i < 0 || i >= SKILLS.Length ? null : SKILLS[i];
 
 							ACTOR_ATTR_TYPE[] ATTRS = [
@@ -409,9 +455,11 @@ namespace Symphony.Features {
 										})
 										.Where(x => x >= 0)
 										.ToArray()
-										.Try(out var skills) || skills.Length != rarity
+										.Try(out var skills_all)
 								) throw new FormatException("Invalid Skill");
 
+								var skills = GetVisibleSkillLevels(tpc, rarity, skills_all)
+									?? throw new FormatException("Invalid Skill");
 
 								sb.AppendLine(string.Format(
 									"{0} {1} {2} {3}",
@@ -815,7 +863,7 @@ namespace Symphony.Features {
 							sb.AppendFormat("{0}:", pc.AIInfo.FirstSkillSlotType);
 
 							// Skill levels
-							sb.AppendLine(string.Join(",", pc.HaveSkillList.OrderBy(x => x.SkillKeyString).Select(x => $"{x.SkillLevel}")));
+							sb.AppendLine(string.Join(",", GetShareSkills(pc).Select(x => $"{x.SkillLevel}")));
 						}
 						sb.Append(":END");
 
@@ -1151,14 +1199,15 @@ namespace Symphony.Features {
 											})
 											.Where(x => x >= 0)
 											.ToArray()
-											.Try(out skills) || skills.Length != rarity
+											.Try(out var skills_all) ||
+										(skills = GetVisibleSkillLevels(tpc, rarity, skills_all)) == null
 									) throw new FormatException("Invalid Skill");
 								}
 
 								var pcList = pcs
 									.Select(pc => {
 										var loaders = new List<Func<IEnumerator>>();
-										var SKILLS = pc.HaveSkillList.OrderBy(x => x.SkillKeyString).ToArray();
+										var SKILLS = GetShareSkills(pc);
 										var EQUIPPING = pc.XGetFieldValue<List<ClientItemInfo>>("equipClientItemInfo");
 
 										var sb = new StringBuilder();
